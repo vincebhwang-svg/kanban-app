@@ -27,6 +27,10 @@
   --priority-low-text: #496B4B;
   --assignee-bg: #F3ECE3;
   --assignee-text: #6E5C4E;
+  --due-bg: #F3ECE3;
+  --due-text: #6E5C4E;
+  --due-overdue-bg: #FDE8E6;
+  --due-overdue-text: #B42318;
   --danger: #B44C3D;
   --shadow-card: 0 8px 24px rgba(74, 52, 36, 0.05), 0 1px 4px rgba(74, 52, 36, 0.03);
   --shadow-task: 0 2px 6px rgba(74, 52, 36, 0.04);
@@ -148,7 +152,8 @@ body {
 
 .input-text,
 .input-select,
-.input-assignee {
+.input-assignee,
+.input-date {
   font-family: inherit;
   font-size: 0.9375rem;
   color: var(--text-main);
@@ -167,7 +172,8 @@ body {
 
 .input-text:focus,
 .input-select:focus,
-.input-assignee:focus {
+.input-assignee:focus,
+.input-date:focus {
   background-color: var(--bg-card);
   border-color: var(--border-focus);
   box-shadow: 0 0 0 3px rgba(184, 93, 59, 0.12);
@@ -188,7 +194,12 @@ body {
 }
 
 .input-assignee {
-  flex: 0 0 160px;
+  flex: 0 0 144px;
+}
+
+.input-date {
+  flex: 0 0 154px;
+  cursor: pointer;
 }
 
 .btn-add {
@@ -424,6 +435,16 @@ body {
   color: var(--assignee-text);
 }
 
+.badge-due {
+  background-color: var(--due-bg);
+  color: var(--due-text);
+}
+
+.badge-due-overdue {
+  background-color: var(--due-overdue-bg);
+  color: var(--due-overdue-text);
+}
+
 .task-item.is-completed {
   opacity: 0.72;
 }
@@ -520,7 +541,12 @@ body {
   }
 
   .input-assignee {
-    flex: 1 1 100%;
+    flex: 1 1 calc(50% - 5px);
+    min-width: 0;
+  }
+
+  .input-date {
+    flex: 1 1 calc(50% - 5px);
     min-width: 0;
   }
 

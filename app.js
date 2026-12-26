@@ -30,6 +30,7 @@ const taskInputEl = document.getElementById("task-input");
 const categorySelectEl = document.getElementById("category-select");
 const prioritySelectEl = document.getElementById("priority-select");
 const assigneeInputEl = document.getElementById("assignee-input");
+const dueDateInputEl = document.getElementById("due-date-input");
 const taskCountEl = document.getElementById("task-count");
 const clearCompletedBtn = document.getElementById("clear-completed");
 const columnEls = document.querySelectorAll(".kanban-column");
@@ -65,6 +66,28 @@ function normalizePriority(priority) {
     : "medium";
 }
 
+function normalizeDueDate(dueDate) {
+  return typeof dueDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(dueDate)
+    ? dueDate
+    : "";
+}
+
+function getTodayDateString() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function formatDueDate(dateStr) {
+  return dateStr.replace(/-/g, "/");
+}
+
+function isDueTodayOrOverdue(dateStr) {
+  return dateStr <= getTodayDateString();
+}
+
 function loadTasks() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -85,6 +108,7 @@ function loadTasks() {
         category: item.category,
         priority: normalizePriority(item.priority),
         assignee: typeof item.assignee === "string" ? item.assignee : "",
+        dueDate: normalizeDueDate(item.dueDate),
         status: normalizeStatus(item),
         createdAt: typeof item.createdAt === "number" ? item.createdAt : Date.now(),
       }));
@@ -183,6 +207,16 @@ function createTaskElement(task) {
     meta.appendChild(assigneeBadge);
   }
 
+  if (task.dueDate) {
+    const dueBadge = document.createElement("span");
+    dueBadge.className = "badge badge-due";
+    if (isDueTodayOrOverdue(task.dueDate)) {
+      dueBadge.classList.add("badge-due-overdue");
+    }
+    dueBadge.textContent = formatDueDate(task.dueDate);
+    meta.appendChild(dueBadge);
+  }
+
   content.appendChild(textEl);
   content.appendChild(meta);
 
@@ -239,7 +273,7 @@ function render() {
   });
 }
 
-function addTask(text, category, assignee, priority) {
+function addTask(text, category, assignee, priority, dueDate) {
   const trimmedText = text.trim();
   if (!trimmedText) return false;
 
@@ -249,6 +283,7 @@ function addTask(text, category, assignee, priority) {
     category: category === "life" ? "life" : "work",
     priority: normalizePriority(priority),
     assignee: assignee.trim(),
+    dueDate: normalizeDueDate(dueDate),
     status: "todo",
     createdAt: Date.now(),
   };
@@ -322,11 +357,13 @@ formEl.addEventListener("submit", (event) => {
     taskInputEl.value,
     categorySelectEl.value,
     assigneeInputEl.value,
-    prioritySelectEl.value
+    prioritySelectEl.value,
+    dueDateInputEl.value
   );
   if (added) {
     taskInputEl.value = "";
     assigneeInputEl.value = "";
+    dueDateInputEl.value = "";
     prioritySelectEl.value = "medium";
     taskInputEl.focus();
   }
