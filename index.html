@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>待辦看板</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <section class="board-header-card" aria-label="看板控制區">
+      <header class="card-header">
+        <div class="header-titles">
+          <h1 class="title">待辦清單</h1>
+          <p class="subtitle" id="today-date"></p>
+        </div>
+
+        <nav class="filter-tabs" role="tablist" aria-label="分類篩選">
+          <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">
+            全部
+          </button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="work">
+            工作
+          </button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="life">
+            生活
+          </button>
+        </nav>
+      </header>
+
+      <form class="todo-form" id="todo-form" novalidate>
+        <input
+          type="text"
+          id="task-input"
+          class="input-text"
+          placeholder="新增一項任務..."
+          autocomplete="off"
+          aria-label="任務內容"
+        />
+        <select id="category-select" class="input-select" aria-label="任務分類">
+          <option value="work">工作</option>
+          <option value="life">生活</option>
+        </select>
+        <select id="priority-select" class="input-select input-priority" aria-label="優先程度">
+          <option value="high">High</option>
+          <option value="medium" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <input
+          type="text"
+          id="assignee-input"
+          class="input-assignee"
+          placeholder="負責人（選填）"
+          autocomplete="off"
+          aria-label="負責人"
+        />
+        <button type="submit" class="btn-add">新增</button>
+      </form>
+    </section>
+
+    <section class="kanban-board" aria-label="任務看板">
+      <div class="kanban-column" data-status="todo">
+        <div class="column-header">
+          <h2 class="column-title">
+            <span class="status-dot dot-todo" aria-hidden="true"></span>
+            To-do
+          </h2>
+          <span class="column-count" id="count-todo">0</span>
+        </div>
+        <ul class="task-list" id="list-todo" data-status="todo" aria-live="polite"></ul>
+        <p class="column-empty" id="empty-todo" hidden>尚無待處理任務</p>
+      </div>
+
+      <div class="kanban-column" data-status="process">
+        <div class="column-header">
+          <h2 class="column-title">
+            <span class="status-dot dot-process" aria-hidden="true"></span>
+            process
+          </h2>
+          <span class="column-count" id="count-process">0</span>
+        </div>
+        <ul class="task-list" id="list-process" data-status="process" aria-live="polite"></ul>
+        <p class="column-empty" id="empty-process" hidden>將卡片拖曳至此處</p>
+      </div>
+
+      <div class="kanban-column" data-status="done">
+        <div class="column-header">
+          <h2 class="column-title">
+            <span class="status-dot dot-done" aria-hidden="true"></span>
+            done
+          </h2>
+          <span class="column-count" id="count-done">0</span>
+        </div>
+        <ul class="task-list" id="list-done" data-status="done" aria-live="polite"></ul>
+        <p class="column-empty" id="empty-done" hidden>尚無已完成任務</p>
+      </div>
+    </section>
+
+    <footer class="board-footer">
+      <span class="task-count" id="task-count">0 項未完成</span>
+      <button type="button" class="btn-clear" id="clear-completed" hidden>
+        清除已完成
+      </button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
